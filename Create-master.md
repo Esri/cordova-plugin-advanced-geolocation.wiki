@@ -20,3 +20,41 @@ bash cordova_create2.sh
 
 # Go and modify config.xml. Change content element to <content src="sample-map.html" />
 ```
+
+# Add the following wrapper to AdvancedGeolocation.js
+
+```
+	cordova.define("cordova-plugin-advanced-geolocation.AdvancedGeolocation", function(require, exports, module) { ... });
+
+```
+
+# Add the following to config.xml
+
+```
+    <feature name="AdvancedGeolocation">
+        <param name="android-package" value="com.esri.cordova.geolocation.AdvancedGeolocation" />
+    </feature>
+```
+ 
+# Add the following to cordova_plugins.js
+
+```
+module.exports = [
+
+    {
+        "file": "plugins/cordova-plugin-advanced-geolocation/www/AdvancedGeolocation.js",
+        "id": "cordova-plugin-advanced-geolocation.AdvancedGeolocation",
+        "clobbers": [
+            "AdvancedGeolocation"
+        ]
+    }
+];
+```
+
+# Add the following to AndroidManifest.xml
+```
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
