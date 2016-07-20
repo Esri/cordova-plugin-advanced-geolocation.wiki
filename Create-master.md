@@ -14,8 +14,9 @@ rm -rf temp
 git reset --hard HEAD # git will think you deleted all the important files
 git status # most likely there will be a MainActivity.java untracked
 
-#Do a test build 
+# Do a test build 
 
 bash cordova_create2.sh
-modify config.xml. Change content element to <content src="sample-map.html" />
+
+# Go and modify config.xml. Change content element to <content src="sample-map.html" />
 ```
